@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDIHS - E-Learning</title>
+<style>
+body{font-family:"Times New Roman",Times,serif;margin:0;background:#f3efe6}
+header{background:#2e7d32;color:white;text-align:center;padding:25px}
+nav{background:#4e342e;padding:10px}
+nav ul{list-style:none;margin:0;padding:0}
+nav li{display:inline;margin-right:20px}
+nav a{color:white;text-decoration:none;cursor:pointer}
+.container{display:flex}
+.sidebar{width:25%;background:#d7ccc8;padding:15px}
+.content{width:75%;background:white;padding:20px}
+button{background:#2e7d32;color:white;border:none;padding:8px 15px;cursor:pointer;margin-top:5px}
+footer{background:#4e342e;color:white;text-align:center;padding:10px}
+details{margin-bottom:10px}
+textarea{width:100%;height:50px;margin-bottom:5px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SDIHS</h1>
+<p>Santo Domingo Integrated High School</p>
+</header>
+
+<nav>
+<ul>
+<li><a onclick="load('home')">Home</a></li>
+<li><a onclick="load('assessment1')">Assessment 1</a></li>
+<li><a onclick="load('assessment2')">Assessment 2</a></li>
+<li><a onclick="load('assessment3')">Assessment 3</a></li>
+<li><a onclick="load('activity1')">Activity 1</a></li>
+<li><a onclick="load('activity2')">Activity 2</a></li>
+<li><a onclick="load('activity3')">Activity 3</a></li>
+<li><a onclick="load('about')">About</a></li>
+<li><a onclick="load('teacher')">Teacher</a></li>
+<a href="app.html">app</a>
+</ul>
+</nav>
+
+<div class="container">
+<div class="sidebar">
+<b>Lesson Menu</b><br><br>
+<a onclick="load('objective')">Objective</a><br>
+<a onclick="load('legalBasis')">Legal Basis</a><br>
+<a onclick="load('reference')">Reference</a>
+</div>
+
+<div class="content" id="content">
+<h2>WELCOME SDIHS!</h2>
+<p>Batang Santo, likas na mabait, matalino, at aktibo!</p>
+</div>
+</div>
+
+<footer>
+Fourth Year SDIHS | S.Y. 2025–2026
+</footer>
+
+<script>
+let data = JSON.parse(localStorage.getItem("data")) || {
+studentName:"",
+a1:{done:false,score:0},
+a2:{done:false,score:0},
+a3:{done:false,score:0},
+ac1:{done:false,score:0},
+ac2:{done:false,score:0},
+ac3:{done:false,score:0}
+};
+
+function save(){localStorage.setItem("data",JSON.stringify(data));}
+const c=document.getElementById("content");
+
+function load(x){
+if(x==="home"){
+c.innerHTML=`
+<h2>Department of Education</h2>
+<details><summary><b>Mission</b></summary>
+<p>To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education.</p></details>
+<details><summary><b>Vision</b></summary>
+<p>Filipinos who passionately love their country and whose values and competencies enable them to realize their full potential.</p></details>
+<details><summary><b>Core Values</b></summary>
+<ul>
+<li>Maka-Diyos</li>
+<li>Maka-tao</li>
+<li>Makakalikasan</li>
+<li>Makabansa</li>
+</ul></details>`;
+}
+else if(x==="objective"){
+c.innerHTML=`<h2>Objective</h2>
+<p>To understand basic computer hardware using interactive lessons, activities, and assessments.</p>`;
+}
+else if(x==="legalBasis"){
+c.innerHTML=`<h2>Legal Basis</h2>
+<ul>
+<li>RA 10929</li>
+ <li>RA 10844</li>
+  <li>RA 12234</li>
+<li>DepEd Order No. 016 s. 2023</li>
+<li>DepEd Order No. 78 s. 2010</li>
+</ul>`;
+}
+else if(x==="reference"){
+c.innerHTML=`<h2>Reference</h2>
+<p>DepEd ICT Modules</p>
+<p>Basic Computer Education</p>`;
+}
+else if(x==="about"){
+c.innerHTML=`
+<h2>About</h2>
+<p>Section: 10-Makiling</p>
+<p>Members:</p>
+<ul>
+<li>Realgo, Ron Lenard F.</li>
+<li>Angles, Josh Andrae A.</li>
+<li>Bearnod, John Brian V.</li>
+<li>Mhar Angelo A. Armejo</li>
+</ul>`;
+}
+else if(x==="teacher"){
+let html="<h2>Teacher Panel</h2>Password:<br><input type='password' id='p'><button onclick='login()'>Login</button><div id='t'></div>";
+c.innerHTML=html;
+}
+
+/* Assessments & Activities Template with 5 Questions */
+else{
+let q=[],a=[],next="";
+if(x==="assessment1"){if(data.a1.done){c.innerHTML="<h2>Assessment 1 Completed</h2>";return;}
+q=["Brain of computer?","Output device?","Input device?","RAM usage?","Print documents?"];
+a=["cpu","monitor","keyboard","temporary memory","printer"];
+next="activity1";}
+if(x==="assessment2"){if(!data.ac1.done||data.a2.done){c.innerHTML="<h2>Assessment 2 Locked/Completed</h2>";return;}
+q=["Temporary memory?","Device to store files?","Monitor purpose?","Keyboard purpose?","Speaker purpose?"];
+a=["ram","hard drive","display","input","output"];
+next="activity2";}
+if(x==="assessment3"){if(!data.ac2.done||data.a3.done){c.innerHTML="<h2>Assessment 3 Locked/Completed</h2>";return;}
+q=["CPU function?","RAM type?","Input device?","Output device?","Storage device?"];
+a=["process","temporary memory","keyboard","monitor","hard drive"];
+next="activity3";}
+if(x==="activity1"){if(!data.a1.done||data.ac1.done){c.innerHTML="<h2>Activity 1 Locked/Completed</h2>";return;}
+q=["Type an input device","Type an output device","Type a storage device","Type a processing unit","Name a computer accessory"];
+a=["keyboard","monitor","hard drive","cpu","mouse"];
+next="assessment2";}
+if(x==="activity2"){if(!data.a2.done||data.ac2.done){c.innerHTML="<h2>Activity 2 Locked/Completed</h2>";return;}
+q=["Type an input device","Type an output device","Type a storage device","Type a processing unit","Name a computer accessory"];
+a=["keyboard","monitor","hard drive","cpu","mouse"];
+next="assessment3";}
+if(x==="activity3"){if(!data.a3.done||data.ac3.done){c.innerHTML="<h2>Activity 3 Locked/Completed</h2>";return;}
+q=["Type an input device","Type an output device","Type a storage device","Type a processing unit","Name a computer accessory"];
+a=["keyboard","monitor","hard drive","cpu","mouse"];
+next="teacher";}
+
+let html=`<h2>${x.replace(/([a-z])([0-9])/i,"$1 $2")}</h2>`;
+if(x==="assessment1") html+=`Student Name / LRN:<br><input id="studentName"><br><br>`;
+for(let i=0;i<5;i++){
+html+=`${i+1}. ${q[i]}<br><input id="q${i}"><br>`;
+}
+html+=`<button onclick='checkQ("${x}",${JSON.stringify(a)},"${next}")'>Submit</button>`;
+c.innerHTML=html;
+}
+}
+
+function checkQ(id,answers,next){
+let correct=0;
+for(let i=0;i<5;i++){
+if(document.getElementById("q"+i).value.toLowerCase()===answers[i].toLowerCase()) correct++;
+}
+
+// Save student name for Assessment 1
+if(id==="assessment1"){
+let name=document.getElementById("studentName").value||"Unknown";
+data.studentName=name;
+}
+
+// Save score
+if(id.startsWith("assessment")) data[id[0]+id.slice(-1)]={done:true,score:correct};
+if(id.startsWith("activity")) data[id[0]+id.slice(-1)]={done:true,score:correct};
+save();
+
+alert(`You got ${correct}/5 correct!`);
+if(correct===5) load(next);
+}
+
+function login(){
+if(document.getElementById("p").value==="bukopie2026"){
+let html="<h3>Student Scores</h3>";
+if(data.studentName) html+=`<p><b>Student:</b> ${data.studentName}</p>`;
+html+="<ul>";
+for(let key in data){
+if(key!=="studentName") html+=`<li>${key.toUpperCase()}: ${data[key].score}/5</li>`;
+}
+html+=`</ul><button onclick="localStorage.clear();location.reload()">Reset</button>
+<button onclick="window.print()">Print</button>`;
+document.getElementById("t").innerHTML=html;
+}else alert("Wrong password");
+}
+</script>
+
+</body>
+</html>
